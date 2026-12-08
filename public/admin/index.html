@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#050d18">
+  <title>Dashboard Admin | BAPFUT</title>
+  <link rel="icon" type="image/png" href="/images/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/admin/admin.js" defer></script>
+</head>
+<body class="min-h-screen">
+  <div class="bg-stars" aria-hidden="true"></div>
+
+  <!-- ================= LOGIN ================= -->
+  <section id="loginView" class="grid min-h-screen place-items-center p-5" hidden>
+    <form id="loginForm" class="adm-card w-full max-w-sm p-8 shadow-2xl" novalidate>
+      <img src="/images/logo-bapfut.webp" alt="Logo BAPFUT" class="mx-auto mb-4 h-20 w-20 rounded-full" width="80" height="80">
+      <p class="kicker text-center w-full">PANEL ADMINISTRATOR</p>
+      <h1 class="mt-2 mb-6 text-center font-display text-2xl font-semibold">Masuk ke Dashboard</h1>
+      <label class="adm-label mb-4">Email
+        <input class="adm-input" type="email" name="email" autocomplete="username" required placeholder="admin@bapfut.local">
+      </label>
+      <label class="adm-label mb-2">Kata sandi
+        <span class="relative block">
+          <input class="adm-input pr-16" type="password" name="password" autocomplete="current-password" required placeholder="••••••••">
+          <button type="button" id="togglePw" class="absolute top-1/2 right-3 -translate-y-1/2 text-xs font-semibold text-gold">Lihat</button>
+        </span>
+      </label>
+      <p id="loginError" class="mt-3 min-h-5 text-sm text-signal-2" role="alert"></p>
+      <button class="btn btn-primary mt-2 w-full" type="submit">Masuk</button>
+      <a href="/" class="mt-5 block text-center text-sm text-mist hover:text-gold">← Kembali ke portal</a>
+    </form>
+  </section>
+
+  <!-- ================= APP ================= -->
+  <div id="appView" class="min-h-screen lg:grid lg:grid-cols-[260px_1fr]" hidden>
+    <!-- Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 flex w-[260px] -translate-x-full flex-col border-r border-line bg-ink/95 p-5 backdrop-blur transition-transform lg:sticky lg:top-0 lg:h-screen lg:translate-x-0">
+      <a href="/" class="mb-8 flex items-center gap-3">
+        <img src="/images/logo-bapfut.webp" alt="Logo BAPFUT" class="h-11 w-11 rounded-full" width="44" height="44">
+        <span class="leading-tight"><strong class="font-display tracking-[0.12em]">BAPFUT</strong><small class="block text-[11px] text-mist">Dashboard Admin</small></span>
+      </a>
+      <nav class="flex flex-col gap-1" aria-label="Menu admin">
+        <button class="adm-nav" data-view="summary">Ringkasan</button>
+        <button class="adm-nav" data-view="cases">Laporan &amp; Kasus <span id="badgeNew" class="adm-badge ml-auto" hidden></span></button>
+        <button class="adm-nav" data-view="publications">Publikasi</button>
+        <button class="adm-nav" data-view="messages">Pesan Masuk <span id="badgeMsg" class="adm-badge ml-auto" hidden></span></button>
+      </nav>
+      <div class="mt-auto space-y-2 border-t border-line pt-5">
+        <p class="text-xs text-mist-2">Masuk sebagai</p>
+        <p id="adminName" class="truncate text-sm font-semibold"></p>
+        <div class="flex gap-2 pt-2">
+          <a href="/" target="_blank" rel="noopener" class="btn btn-ghost btn-xs flex-1">Lihat situs</a>
+          <button id="logoutBtn" class="btn btn-ghost btn-xs flex-1" type="button">Keluar</button>
+        </div>
+      </div>
+    </aside>
+    <div id="sidebarBackdrop" class="fixed inset-0 z-30 bg-black/60 lg:hidden" hidden></div>
+
+    <!-- Main -->
+    <main class="min-w-0">
+      <header class="sticky top-0 z-20 flex items-center gap-3 border-b border-line bg-ink/80 px-5 py-4 backdrop-blur lg:px-8">
+        <button id="sidebarToggle" class="icon-btn lg:hidden" type="button" aria-label="Buka menu">☰</button>
+        <div>
+          <p id="viewKicker" class="kicker">DASHBOARD</p>
+          <h1 id="viewTitle" class="font-display text-xl font-semibold sm:text-2xl">Ringkasan</h1>
+        </div>
+        <button id="refreshBtn" class="btn btn-ghost btn-sm ml-auto" type="button">Muat ulang</button>
+      </header>
+
+      <div class="p-5 lg:p-8">
+        <!-- ===== RINGKASAN ===== -->
+        <section data-panel="summary" class="space-y-6">
+          <div id="sumCards" class="grid grid-cols-2 gap-4 xl:grid-cols-4"></div>
+          <div class="grid gap-6 xl:grid-cols-[1.6fr_1fr]">
+            <div class="adm-card p-6">
+              <div class="mb-5 flex items-baseline justify-between">
+                <h2 class="font-display text-lg font-semibold">Laporan masuk 14 hari terakhir</h2>
+                <span id="chartTotal" class="font-mono text-xs text-mist-2"></span>
+              </div>
+              <div id="chart" class="flex h-48 items-end gap-1.5"></div>
+              <div id="chartLabels" class="mt-2 flex gap-1.5 font-mono text-[10px] text-mist-2"></div>
+            </div>
+            <div class="adm-card p-6">
+              <h2 class="mb-4 font-display text-lg font-semibold">Status kasus</h2>
+              <div id="statusList" class="space-y-3"></div>
+            </div>
+          </div>
+          <div class="adm-card overflow-hidden">
+            <div class="flex items-center justify-between px-6 pt-5 pb-3">
+              <h2 class="font-display text-lg font-semibold">Laporan terbaru</h2>
+              <button class="text-link" data-goto="cases">Lihat semua →</button>
+            </div>
+            <div class="overflow-x-auto"><table class="w-full text-sm"><tbody id="recentBody"></tbody></table></div>
+          </div>
+        </section>
+
+        <!-- ===== KASUS ===== -->
+        <section data-panel="cases" class="space-y-4" hidden>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="cq" class="adm-input min-w-[240px] flex-1 sm:max-w-sm" type="search" placeholder="Cari kode, nama, email, wilayah…">
+            <select id="cStatus" class="adm-input w-auto"><option value="">Semua status</option><option>Diterima</option><option>Menunggu Data</option><option>Dalam Penelaahan</option><option>Selesai Ditinjau</option><option>Ditolak</option></select>
+            <select id="cCat" class="adm-input w-auto"><option value="">Semua kategori</option><option>Cahaya</option><option>Objek</option><option>Atmosfer</option><option>Jejak Visual</option><option>Belum Ditentukan</option></select>
+            <select id="cVis" class="adm-input w-auto"><option value="">Semua visibilitas</option><option value="public">Publik</option><option value="private">Internal</option></select>
+            <select id="cSort" class="adm-input w-auto"><option value="newest">Terbaru</option><option value="oldest">Terlama</option><option value="observed">Tgl. pengamatan</option><option value="code">Kode</option></select>
+            <div class="ml-auto flex gap-2">
+              <a id="exportCsv" href="/api/admin/export/cases.csv" class="btn btn-ghost btn-sm">Ekspor CSV</a>
+              <button id="newCase" class="btn btn-primary btn-sm" type="button">+ Kasus baru</button>
+            </div>
+          </div>
+          <div class="adm-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[820px] text-sm">
+                <thead><tr><th class="adm-th">Kode</th><th class="adm-th">Pelapor</th><th class="adm-th">Pengamatan</th><th class="adm-th">Kategori</th><th class="adm-th">Status</th><th class="adm-th">Publik</th><th class="adm-th">Foto</th><th class="adm-th"></th></tr></thead>
+                <tbody id="caseBody"></tbody>
+              </table>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center justify-between gap-3 font-mono text-xs text-mist-2">
+            <span id="caseInfo"></span><div id="casePager" class="pager"></div>
+          </div>
+        </section>
+
+        <!-- ===== PUBLIKASI ===== -->
+        <section data-panel="publications" class="space-y-4" hidden>
+          <div class="flex flex-wrap items-center gap-2">
+            <input id="pq" class="adm-input min-w-[240px] flex-1 sm:max-w-sm" type="search" placeholder="Cari judul…">
+            <select id="pType" class="adm-input w-auto"><option value="">Semua topik</option><option>Panduan</option><option>Metodologi</option><option>Edukasi</option></select>
+            <button id="newPub" class="btn btn-primary btn-sm ml-auto" type="button">+ Publikasi baru</button>
+          </div>
+          <div class="adm-card overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full min-w-[720px] text-sm">
+                <thead><tr><th class="adm-th">Judul</th><th class="adm-th">Topik</th><th class="adm-th">Tanggal</th><th class="adm-th">Status</th><th class="adm-th"></th></tr></thead>
+                <tbody id="pubBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ===== PESAN ===== -->
+        <section data-panel="messages" class="space-y-4" hidden>
+          <div class="segmented" id="msgFilter">
+            <button type="button" class="active" data-value="">Semua</button>
+            <button type="button" data-value="unread">Belum dibaca</button>
+          </div>
+          <div id="msgList" class="grid gap-3"></div>
+          <div class="flex justify-end"><div id="msgPager" class="pager"></div></div>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <!-- ================= DRAWER KASUS ================= -->
+  <div id="caseDrawer" class="fixed inset-0 z-50" hidden>
+    <div class="absolute inset-0 bg-black/60" data-close-drawer></div>
+    <aside class="absolute inset-y-0 right-0 flex w-full max-w-2xl flex-col border-l border-line bg-panel shadow-2xl">
+      <header class="flex items-center gap-3 border-b border-line px-6 py-4">
+        <div><p class="kicker" id="drawerKicker">KASUS</p><h2 id="drawerTitle" class="font-display text-xl font-semibold">Detail kasus</h2></div>
+        <button class="icon-btn ml-auto" type="button" data-close-drawer aria-label="Tutup">✕</button>
+      </header>
+      <form id="caseForm" class="flex-1 space-y-5 overflow-y-auto px-6 py-5" novalidate>
+        <div class="grid gap-4 rounded-2xl border border-gold/25 bg-gold/5 p-4 sm:grid-cols-2">
+          <label class="adm-label">Status
+            <select class="adm-input" name="status"><option>Diterima</option><option>Menunggu Data</option><option>Dalam Penelaahan</option><option>Selesai Ditinjau</option><option>Ditolak</option></select>
+          </label>
+          <label class="adm-label">Visibilitas
+            <span class="flex h-[42px] items-center gap-3 rounded-xl border border-line-hi bg-black/25 px-3.5 text-sm text-white">
+              <input type="checkbox" name="is_public" class="h-4 w-4 accent-[#f0b93a]"> Tampilkan di Database publik
+            </span>
+          </label>
+          <label class="adm-label sm:col-span-2">Ringkasan untuk publik
+            <textarea class="adm-input" name="public_summary" rows="2" maxlength="600" placeholder="Tampil di halaman Database UAP & cek status"></textarea>
+          </label>
+          <label class="adm-label sm:col-span-2">Catatan internal admin
+            <textarea class="adm-input" name="admin_note" rows="2" maxlength="2000" placeholder="Hanya terlihat oleh admin"></textarea>
+          </label>
+        </div>
+
+        <h3 class="font-display font-semibold">Data pelapor</h3>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="adm-label">Nama *<input class="adm-input" name="reporter_name" required></label>
+          <label class="adm-label">Email *<input class="adm-input" type="email" name="reporter_email" required></label>
+          <label class="adm-label">Telepon<input class="adm-input" name="reporter_phone"></label>
+          <label class="adm-label">Preferensi kontak<select class="adm-input" name="contact_pref"><option>Email</option><option>Telepon</option><option>Tidak perlu dihubungi</option></select></label>
+        </div>
+
+        <h3 class="font-display font-semibold">Detail pengamatan</h3>
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class="adm-label">Tanggal *<input class="adm-input" type="date" name="observed_date" required></label>
+          <label class="adm-label">Waktu<input class="adm-input" type="time" name="observed_time"></label>
+          <label class="adm-label">Wilayah *<input class="adm-input" name="region" required></label>
+          <label class="adm-label">Lokasi<input class="adm-input" name="location"></label>
+          <label class="adm-label">Kategori *<select class="adm-input" name="category"><option>Cahaya</option><option>Objek</option><option>Atmosfer</option><option>Jejak Visual</option><option>Belum Ditentukan</option></select></label>
+          <label class="adm-label">Durasi<select class="adm-input" name="duration"><option>Tidak diketahui</option><option>Di bawah 10 detik</option><option>10–60 detik</option><option>1–5 menit</option><option>Lebih dari 5 menit</option></select></label>
+          <label class="adm-label sm:col-span-2">Deskripsi *<textarea class="adm-input" name="description" rows="5" required></textarea></label>
+        </div>
+
+        <div id="attachBlock">
+          <h3 class="mb-3 font-display font-semibold">Foto bukti</h3>
+          <div id="attachList" class="grid grid-cols-3 gap-3 sm:grid-cols-4"></div>
+        </div>
+        <div id="eventBlock">
+          <h3 class="mb-3 font-display font-semibold">Riwayat</h3>
+          <ol id="eventList" class="space-y-2 border-l border-line pl-4 text-sm"></ol>
+        </div>
+        <p id="caseFormError" class="text-sm text-signal-2" role="alert"></p>
+      </form>
+      <footer class="flex items-center gap-2 border-t border-line px-6 py-4">
+        <button id="deleteCase" class="btn btn-ghost btn-sm text-signal-2" type="button">Hapus kasus</button>
+        <button class="btn btn-ghost btn-sm ml-auto" type="button" data-close-drawer>Batal</button>
+        <button class="btn btn-primary btn-sm" type="submit" form="caseForm" id="saveCase">Simpan</button>
+      </footer>
+    </aside>
+  </div>
+
+  <!-- ================= MODAL PUBLIKASI ================= -->
+  <div id="pubModal" class="fixed inset-0 z-50 grid place-items-center p-4" hidden>
+    <div class="absolute inset-0 bg-black/60" data-close-pub></div>
+    <form id="pubForm" class="adm-card relative flex max-h-[92vh] w-full max-w-3xl flex-col !bg-panel" novalidate>
+      <header class="flex items-center border-b border-line px-6 py-4">
+        <h2 id="pubTitle" class="font-display text-xl font-semibold">Publikasi baru</h2>
+        <button class="icon-btn ml-auto" type="button" data-close-pub aria-label="Tutup">✕</button>
+      </header>
+      <div class="grid gap-4 overflow-y-auto px-6 py-5 sm:grid-cols-2">
+        <label class="adm-label sm:col-span-2">Judul *<input class="adm-input" name="title" required maxlength="160"></label>
+        <label class="adm-label">Slug URL<input class="adm-input" name="slug" placeholder="otomatis dari judul"></label>
+        <label class="adm-label">Topik *<select class="adm-input" name="type"><option>Panduan</option><option>Metodologi</option><option>Edukasi</option></select></label>
+        <label class="adm-label">Tanggal terbit<input class="adm-input" type="date" name="published_at"></label>
+        <label class="adm-label">Status
+          <span class="flex h-[42px] items-center gap-3 rounded-xl border border-line-hi bg-black/25 px-3.5 text-sm text-white">
+            <input type="checkbox" name="published" class="h-4 w-4 accent-[#f0b93a]" checked> Terbitkan
+          </span>
+        </label>
+        <label class="adm-label sm:col-span-2">Ringkasan *<textarea class="adm-input" name="summary" rows="2" required maxlength="400"></textarea></label>
+        <label class="adm-label sm:col-span-2">Isi artikel * <small class="font-normal text-mist-2">Pisahkan paragraf dengan baris kosong.</small><textarea class="adm-input font-mono text-[13px]" name="body" rows="12" required></textarea></label>
+        <p id="pubError" class="text-sm text-signal-2 sm:col-span-2" role="alert"></p>
+      </div>
+      <footer class="flex gap-2 border-t border-line px-6 py-4">
+        <button class="btn btn-ghost btn-sm ml-auto" type="button" data-close-pub>Batal</button>
+        <button class="btn btn-primary btn-sm" type="submit">Simpan</button>
+      </footer>
+    </form>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Dashboard membutuhkan JavaScript.</div></noscript>
+</body>
+</html>

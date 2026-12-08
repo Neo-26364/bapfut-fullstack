@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portal demonstrasi Badan Analisis dan Penelitian Fenomena Udara Tak Dikenal (BAPFUT) — konsep lembaga fiktif.">
+  <meta name="theme-color" content="#050d18">
+  <meta property="og:title" content="BAPFUT | Portal Penelitian Fenomena Udara Tak Dikenal">
+  <meta property="og:description" content="Konsep portal penelitian UAP — observasi, analisis, dan publikasi. Data demonstrasi.">
+  <meta property="og:image" content="images/logo-bapfut-512.png">
+  <title>BAPFUT | Portal Penelitian Fenomena Udara Tak Dikenal</title>
+  <link rel="icon" type="image/png" href="images/favicon.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+  <script src="assets/app.js" defer></script>
+</head>
+<body>
+  <!-- Ikon SVG yang dipakai ulang -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 12l6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></symbol>
+    <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z M8 7h7M8 11h7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4h11l-1.5 4L16 12H5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M4 16v3a1 1 0 001 1h14a1 1 0 001-1v-3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-l" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2L12 3z M12 10v4M12 17.5v.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#main">Lewati ke konten</a>
+  <div class="bg-stars" aria-hidden="true"></div>
+
+  <div class="top-strip">
+    <span><i class="dot-live"></i>PORTAL INFORMASI PENELITIAN</span>
+    <span>VERSI DEMONSTRASI • DATA SIMULASI</span>
+  </div>
+
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a class="brand" href="#beranda" data-page="beranda" aria-label="BAPFUT — Beranda">
+        <picture>
+          <source srcset="images/logo-bapfut.webp" type="image/webp">
+          <img class="brand-logo" src="images/logo-bapfut-512.png" alt="Logo BAPFUT" width="52" height="52">
+        </picture>
+        <span class="brand-text"><strong>BAPFUT</strong><small>Badan Analisis dan Penelitian<br>Fenomena Udara Tak Dikenal</small></span>
+      </a>
+
+      <nav id="navigation" class="navigation" aria-label="Navigasi utama">
+        <a href="#beranda" data-page="beranda" class="nav-link">Beranda</a>
+        <a href="#profil" data-page="profil" class="nav-link">Profil</a>
+        <a href="#pemantauan" data-page="pemantauan" class="nav-link">Pemantauan</a>
+        <a href="#database" data-page="database" class="nav-link">Database UAP</a>
+        <a href="#publikasi" data-page="publikasi" class="nav-link">Publikasi</a>
+        <a href="#kontak" data-page="kontak" class="nav-link">Kontak</a>
+        <a href="#pelaporan" data-page="pelaporan" class="nav-link nav-cta"><svg><use href="#i-plus"/></svg>Laporkan UAP</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" id="globalSearchButton" type="button" aria-label="Buka pencarian" aria-expanded="false" aria-controls="searchDrawer">
+          <svg><use href="#i-search"/></svg><kbd>/</kbd>
+        </button>
+        <button class="icon-btn mobile-menu" id="mobileMenu" type="button" aria-label="Buka navigasi" aria-expanded="false" aria-controls="navigation">
+          <span class="burger"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="search-drawer" id="searchDrawer" hidden>
+      <div class="search-inner">
+        <form class="search-box" id="searchForm" role="search">
+          <svg><use href="#i-search"/></svg>
+          <input id="globalSearch" type="search" placeholder="Cari halaman, kasus, atau publikasi..." autocomplete="off" aria-label="Kata kunci pencarian">
+          <button class="btn btn-primary btn-sm" type="submit">Cari</button>
+        </form>
+        <ul class="search-results" id="searchResults" aria-live="polite"></ul>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- ============ BERANDA ============ -->
+    <section class="page" id="page-beranda" data-title="Beranda">
+      <section class="hero">
+        <div class="hero-grid-lines" aria-hidden="true"></div>
+        <div class="hero-copy">
+          <span class="chip"><i class="dot-live"></i> OBSERVASI • ANALISIS • PENELITIAN</span>
+          <h1>Memahami fenomena udara melalui <span class="grad-text">pendekatan ilmiah.</span></h1>
+          <p class="lead">BAPFUT merupakan konsep portal lembaga penelitian yang berfokus pada dokumentasi, analisis, dan kajian fenomena udara tak dikenal atau <em>Unidentified Anomalous Phenomena</em> (UAP).</p>
+          <div class="hero-buttons">
+            <a class="btn btn-primary" href="#pelaporan"><svg><use href="#i-plus"/></svg> Buat Laporan UAP</a>
+            <a class="btn btn-glass" href="#profil">Mengenal BAPFUT <svg><use href="#i-arrow"/></svg></a>
+          </div>
+          <ul class="hero-facts">
+            <li><b>01</b><span>Dokumentasi<br>terstruktur</span></li>
+            <li><b>02</b><span>Analisis<br>berbasis bukti</span></li>
+            <li><b>03</b><span>Publikasi<br>transparan</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-slideshow" aria-roledescription="carousel" aria-label="Galeri dokumentasi visual UAP">
+          <div class="slide-frame active" data-caption="FIELD OBSERVATION / 01">
+            <img src="images/uap-slides/uap-observation-01.jpg" alt="Dokumentasi visual objek udara tidak dikenal, gambar pertama" loading="eager">
+          </div>
+          <div class="slide-frame" data-caption="TRACKING DOCUMENT / 02">
+            <img src="images/uap-slides/uap-tracking-02.webp" alt="Dokumentasi visual objek udara dalam tampilan pelacakan, gambar kedua" loading="lazy">
+          </div>
+          <div class="slide-frame" data-caption="MONOCHROME RECORD / 03">
+            <img src="images/uap-slides/uap-thermal-03.jpg" alt="Dokumentasi monokrom objek udara tidak dikenal, gambar ketiga" loading="lazy">
+          </div>
+          <div class="hud" aria-hidden="true">
+            <span class="hud-corner tl"></span><span class="hud-corner tr"></span>
+            <span class="hud-corner bl"></span><span class="hud-corner br"></span>
+            <span class="hud-scan"></span>
+          </div>
+          <div class="slide-topline"><span><i class="dot-live"></i> UAP VISUAL ARCHIVE</span><span id="slideCounter">01 / 03</span></div>
+          <div class="slide-caption"><span id="slideCaption">FIELD OBSERVATION / 01</span><small>GAMBAR REFERENSI • BELUM TERVERIFIKASI</small></div>
+          <button class="slide-arrow slide-prev" type="button" aria-label="Gambar sebelumnya"><svg><use href="#i-chev-l"/></svg></button>
+          <button class="slide-arrow slide-next" type="button" aria-label="Gambar berikutnya"><svg><use href="#i-chev-r"/></svg></button>
+          <div class="slide-dots" role="tablist" aria-label="Pilih gambar"></div>
+          <div class="slide-progress"><i></i></div>
+        </div>
+      </section>
+
+      <section class="stats-band">
+        <div class="stat"><small>LAPORAN MASUK</small><strong data-stat="total_reports">–</strong><span>Dari database</span></div>
+        <div class="stat"><small>DALAM PENELAAHAN</small><strong data-stat="reviewing">–</strong><span>Dari database</span></div>
+        <div class="stat"><small>SELESAI DITINJAU</small><strong data-stat="completed">–</strong><span>Dari database</span></div>
+        <div class="stat"><small>PUBLIKASI</small><strong data-stat="publications">–</strong><span>Artikel terbit</span></div>
+      </section>
+
+      <section class="section">
+        <div class="section-head">
+          <div><span class="kicker">AKSES CEPAT</span><h2>Layanan dan informasi</h2></div>
+          <p>Jelajahi fitur utama portal BAPFUT melalui beberapa bagian berikut.</p>
+        </div>
+        <div class="service-grid">
+          <a class="card service-card" href="#pemantauan"><span class="service-icon"><svg><use href="#i-radar"/></svg></span><b>Pemantauan UAP</b><small>Informasi observasi dan metode pemantauan.</small><span class="card-link">Buka halaman <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card service-card" href="#database"><span class="service-icon"><svg><use href="#i-db"/></svg></span><b>Database Kasus</b><small>Contoh arsip laporan dan status penelaahan.</small><span class="card-link">Buka halaman <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card service-card" href="#publikasi"><span class="service-icon"><svg><use href="#i-book"/></svg></span><b>Publikasi Ilmiah</b><small>Artikel edukasi, metodologi, dan kajian.</small><span class="card-link">Buka halaman <svg><use href="#i-arrow"/></svg></span></a>
+          <a class="card service-card accent" href="#pelaporan"><span class="service-icon"><svg><use href="#i-flag"/></svg></span><b>Pelaporan Publik</b><small>Formulir untuk mencatat pengamatan.</small><span class="card-link">Buat laporan <svg><use href="#i-arrow"/></svg></span></a>
+        </div>
+      </section>
+
+      <section class="section alt">
+        <div class="section-head">
+          <div><span class="kicker">INFORMASI TERBARU</span><h2>Berita dan pembaruan</h2></div>
+          <a class="text-link" href="#publikasi">Lihat semua <svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <div class="news-grid" id="newsGrid">
+          <article class="card news-card">
+            <div class="news-image img-radar"><span>RADAR / DATA</span></div>
+            <div class="news-body"><small>METODOLOGI • 12 NOVEMBER 2026</small><h3>Bagaimana sebuah laporan UAP ditelaah?</h3><p>Penelaahan dimulai dari validasi waktu, lokasi, kondisi cuaca, dan kualitas bukti.</p><button class="text-link" type="button" data-article="Bagaimana sebuah laporan UAP ditelaah?">Baca selengkapnya <svg><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article class="card news-card">
+            <div class="news-image img-sky"><span>OBSERVASI / ILUSTRASI</span></div>
+            <div class="news-body"><small>EDUKASI • 08 NOVEMBER 2026</small><h3>Mengenali objek langit dan fenomena atmosfer</h3><p>Sejumlah objek umum dapat terlihat tidak biasa bergantung pada kondisi pengamatan.</p><button class="text-link" type="button" data-article="Mengenali objek langit dan fenomena atmosfer">Baca selengkapnya <svg><use href="#i-arrow"/></svg></button></div>
+          </article>
+          <article class="card news-card">
+            <div class="news-image img-data"><span>RESEARCH / ARCHIVE</span></div>
+            <div class="news-body"><small>PANDUAN • 02 NOVEMBER 2026</small><h3>Informasi penting dalam dokumentasi UAP</h3><p>Catatan yang lengkap membantu peneliti mengevaluasi sebuah laporan.</p><button class="text-link" type="button" data-article="Informasi penting dalam dokumentasi UAP">Baca selengkapnya <svg><use href="#i-arrow"/></svg></button></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="cta-band">
+          <div><span class="kicker">PARTISIPASI PUBLIK</span><h2>Melihat sesuatu yang tidak biasa di langit?</h2><p>Catat pengamatan Anda secara runtut. Laporan tersimpan di database dan dapat dicek statusnya dengan kode laporan.</p></div>
+          <a class="btn btn-primary" href="#pelaporan">Mulai Laporan <svg><use href="#i-arrow"/></svg></a>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ PROFIL ============ -->
+    <section class="page" id="page-profil" data-title="Profil BAPFUT" hidden>
+      <div class="page-banner"><span class="kicker">PROFIL LEMBAGA</span><h1>Tentang BAPFUT</h1><p>Mengenal mandat, prinsip, dan pendekatan penelitian fenomena udara tak dikenal.</p></div>
+      <section class="section two-col">
+        <div class="prose">
+          <span class="kicker">LATAR BELAKANG</span>
+          <h2>Penelitian yang dimulai dari pertanyaan dan bukti.</h2>
+          <p>BAPFUT (Badan Analisis dan Penelitian Fenomena Udara Tak Dikenal) adalah nama lembaga hipotetis untuk proyek desain website ini. Portal dirancang sebagai pusat informasi yang mengumpulkan laporan, menyajikan metode analisis, dan mengedukasi masyarakat mengenai UAP.</p>
+          <p>Istilah UAP tidak otomatis berarti objek berasal dari luar bumi. Istilah ini digunakan untuk pengamatan yang belum dapat diidentifikasi berdasarkan informasi yang tersedia.</p>
+        </div>
+        <div class="card info-panel">
+          <picture>
+            <source srcset="images/logo-bapfut.webp" type="image/webp">
+            <img class="info-logo" src="images/logo-bapfut-512.png" alt="Logo BAPFUT" width="96" height="96" loading="lazy">
+          </picture>
+          <h3>Identitas konseptual</h3>
+          <dl>
+            <dt>Nama</dt><dd>Badan Analisis dan Penelitian Fenomena Udara Tak Dikenal</dd>
+            <dt>Singkatan</dt><dd>BAPFUT</dd>
+            <dt>Bidang</dt><dd>Observasi, analisis, penelitian, edukasi</dd>
+            <dt>Status</dt><dd><span class="pill waiting">Konsep fiktif / demonstrasi</span></dd>
+            <dt>Pendekatan</dt><dd>Ilmiah, objektif, multidisipliner</dd>
+          </dl>
+        </div>
+      </section>
+      <section class="section alt">
+        <div class="section-head"><div><span class="kicker">PRINSIP KERJA</span><h2>Empat prinsip penelitian</h2></div></div>
+        <div class="principle-grid">
+          <div class="card principle"><b>01</b><h3>Objektivitas</h3><p>Tidak menarik kesimpulan sebelum bukti diperiksa.</p></div>
+          <div class="card principle"><b>02</b><h3>Verifikasi</h3><p>Memeriksa sumber, metadata, dan kemungkinan penjelasan biasa.</p></div>
+          <div class="card principle"><b>03</b><h3>Kolaborasi</h3><p>Mendorong kajian dari berbagai disiplin ilmu.</p></div>
+          <div class="card principle"><b>04</b><h3>Transparansi</h3><p>Menyampaikan batasan data dan tingkat ketidakpastian.</p></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ PEMANTAUAN ============ -->
+    <section class="page" id="page-pemantauan" data-title="Pemantauan UAP" hidden>
+      <div class="page-banner"><span class="kicker">OBSERVASI DAN PEMANTAUAN</span><h1>Pemantauan UAP</h1><p>Informasi mengenai proses pencatatan, pengamatan, dan evaluasi fenomena udara.</p></div>
+      <section class="section monitor-layout">
+        <div class="monitor-main">
+          <div class="card radar-panel">
+            <div class="radar" aria-hidden="true">
+              <span class="radar-sweep"></span><span class="radar-center"></span>
+              <span class="radar-blip" style="top:28%;left:66%"></span>
+              <span class="radar-blip" style="top:62%;left:27%;animation-delay:1.2s"></span>
+              <span class="radar-blip" style="top:73%;left:70%;animation-delay:2.4s"></span>
+            </div>
+            <div class="radar-readout">
+              <div><small>MODE</small><b>SIMULASI</b></div>
+              <div><small>SAPUAN</small><b>8 dtk / putaran</b></div>
+              <div><small>OBJEK</small><b>3 penanda demo</b></div>
+              <div><small>FEED</small><b class="warn">TIDAK ADA SENSOR</b></div>
+            </div>
+          </div>
+          <h2 class="mt">Alur pemantauan dan penelaahan</h2>
+          <ol class="timeline">
+            <li><b>01</b><div><strong>Penerimaan informasi</strong><small>Laporan diterima dari sumber yang tersedia.</small></div></li>
+            <li><b>02</b><div><strong>Validasi awal</strong><small>Pemeriksaan kelengkapan waktu, lokasi, dan bukti.</small></div></li>
+            <li><b>03</b><div><strong>Analisis</strong><small>Perbandingan dengan data cuaca, penerbangan, dan fenomena umum.</small></div></li>
+            <li><b>04</b><div><strong>Kesimpulan sementara</strong><small>Status ditetapkan sesuai bukti dan tingkat kepastian.</small></div></li>
+          </ol>
+        </div>
+        <aside class="card side-panel">
+          <h3>Status sistem</h3>
+          <div class="system-status"><i class="dot-live"></i><span><b>Mode demonstrasi</b><small>Tidak terhubung dengan sensor nyata.</small></span></div>
+          <h3>Kategori observasi</h3>
+          <div class="bars" id="categoryBars"><p class="muted-note">Memuat data…</p></div>
+          <p class="muted-note">Persentase dihitung dari kasus publik di database (data contoh).</p>
+        </aside>
+      </section>
+    </section>
+
+    <!-- ============ DATABASE ============ -->
+    <section class="page" id="page-database" data-title="Database UAP" hidden>
+      <div class="page-banner"><span class="kicker">ARSIP DAN DOKUMENTASI</span><h1>Database Laporan UAP</h1><p>Telusuri laporan yang sudah dipublikasikan beserta status penelaahannya. Data diambil langsung dari database.</p></div>
+      <section class="section">
+        <div class="toolbar">
+          <label class="field-search"><svg><use href="#i-search"/></svg><input type="search" id="caseSearch" placeholder="Cari ID kasus, wilayah, atau kategori..." aria-label="Cari kasus"></label>
+          <select id="statusFilter" aria-label="Filter status"><option value="">Semua status</option><option>Menunggu Data</option><option>Dalam Penelaahan</option><option>Selesai Ditinjau</option></select>
+          <select id="typeFilter" aria-label="Filter kategori"><option value="">Semua kategori</option><option>Cahaya</option><option>Objek</option><option>Atmosfer</option><option>Jejak Visual</option><option>Belum Ditentukan</option></select>
+          <button class="btn btn-ghost btn-sm" type="button" id="resetFilters">Reset</button>
+        </div>
+        <div class="card table-wrap">
+          <table>
+            <thead><tr><th>ID Kasus</th><th>Tanggal</th><th>Wilayah</th><th>Kategori</th><th>Status</th><th><span class="sr-only">Detail</span></th></tr></thead>
+            <tbody id="caseTable"><tr class="loading-row"><td colspan="6">Memuat data kasus…</td></tr></tbody>
+          </table>
+          <p class="empty-state" id="emptyCases" hidden>Tidak ada laporan yang cocok dengan filter.</p>
+        </div>
+        <div class="table-foot"><span id="caseCount">Memuat…</span><div class="pager" id="casePager"></div></div>
+      </section>
+    </section>
+
+    <!-- ============ PUBLIKASI ============ -->
+    <section class="page" id="page-publikasi" data-title="Publikasi" hidden>
+      <div class="page-banner"><span class="kicker">PUSAT PENGETAHUAN</span><h1>Publikasi dan Edukasi</h1><p>Artikel pengantar, panduan observasi, dan materi penelitian fenomena udara.</p></div>
+      <section class="section">
+        <div class="toolbar">
+          <label class="field-search"><svg><use href="#i-search"/></svg><input type="search" id="publicationSearch" placeholder="Cari judul publikasi..." aria-label="Cari publikasi"></label>
+          <div class="segmented" id="publicationType" role="group" aria-label="Filter topik">
+            <button type="button" class="active" data-value="">Semua</button>
+            <button type="button" data-value="Panduan">Panduan</button>
+            <button type="button" data-value="Metodologi">Metodologi</button>
+            <button type="button" data-value="Edukasi">Edukasi</button>
+          </div>
+        </div>
+        <div class="publication-grid" id="publicationGrid"><div class="card pub-card skeleton"></div><div class="card pub-card skeleton"></div><div class="card pub-card skeleton"></div><div class="card pub-card skeleton"></div><div class="card pub-card skeleton"></div><div class="card pub-card skeleton"></div></div>
+        <p class="empty-state" id="emptyPublications" hidden>Tidak ada publikasi yang cocok.</p>
+
+        <div class="faq-block">
+          <span class="kicker">PERTANYAAN UMUM</span>
+          <h2>FAQ</h2>
+          <details class="card"><summary>Apakah semua UAP berasal dari luar bumi?</summary><p>Tidak. UAP adalah istilah untuk pengamatan yang belum teridentifikasi. Asal atau penyebabnya perlu diteliti.</p></details>
+          <details class="card"><summary>Apakah laporan masyarakat otomatis menjadi kasus terverifikasi?</summary><p>Tidak. Laporan perlu diperiksa kelengkapan dan kualitas informasinya sebelum dapat dianalisis lebih lanjut.</p></details>
+          <details class="card"><summary>Apakah website ini terhubung dengan lembaga pemerintah?</summary><p>Tidak. Ini adalah proyek demonstrasi fiktif untuk latihan pengembangan website.</p></details>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============ PELAPORAN ============ -->
+    <section class="page" id="page-pelaporan" data-title="Pelaporan UAP" hidden>
+      <div class="page-banner"><span class="kicker">LAYANAN PUBLIK</span><h1>Formulir Pelaporan UAP</h1><p>Catat informasi pengamatan secara runtut. Laporan disimpan ke database dan ditelaah oleh admin.</p></div>
+      <section class="section form-layout">
+        <form class="card main-form" id="uapReportForm" novalidate>
+          <ol class="stepper" aria-hidden="true"><li class="on">Pelapor</li><li>Pengamatan</li><li>Bukti</li></ol>
+
+          <fieldset>
+            <legend class="form-title"><span>01</span><div><h2>Informasi pelapor</h2><p>Hanya dipakai untuk menghubungi Anda dan mengecek status laporan.</p></div></legend>
+            <div class="form-grid">
+              <label>Nama lengkap *<input name="reporter" required placeholder="Masukkan nama" autocomplete="name"><em class="err">Nama wajib diisi.</em></label>
+              <label>Email *<input type="email" name="email" required placeholder="nama@email.com" autocomplete="email"><em class="err">Masukkan email yang valid.</em></label>
+              <label>Nomor telepon (opsional)<input name="phone" type="tel" placeholder="08xxxxxxxxxx" pattern="[0-9+\-\s]{8,16}" autocomplete="tel"><em class="err">Gunakan 8–16 digit angka.</em></label>
+              <label>Preferensi kontak<select name="contact"><option>Email</option><option>Telepon</option><option>Tidak perlu dihubungi</option></select></label>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend class="form-title"><span>02</span><div><h2>Detail pengamatan</h2><p>Isi informasi berdasarkan apa yang benar-benar diamati.</p></div></legend>
+            <div class="form-grid">
+              <label>Tanggal pengamatan *<input type="date" name="date" id="obsDate" required><em class="err">Pilih tanggal (tidak boleh di masa depan).</em></label>
+              <label>Waktu pengamatan *<input type="time" name="time" required><em class="err">Waktu wajib diisi.</em></label>
+              <label>Provinsi / wilayah *<input name="region" required placeholder="Contoh: Jawa Barat"><em class="err">Wilayah wajib diisi.</em></label>
+              <label>Lokasi lebih spesifik<input name="location" placeholder="Kota, kecamatan, atau area"></label>
+              <label>Kategori pengamatan *<select name="category" required><option value="">Pilih kategori</option><option value="Cahaya">Cahaya / objek bercahaya</option><option value="Objek">Objek berbentuk tertentu</option><option value="Atmosfer">Fenomena atmosfer</option><option value="Jejak Visual">Jejak / pola visual</option><option value="Belum Ditentukan">Belum dapat ditentukan</option></select><em class="err">Pilih salah satu kategori.</em></label>
+              <label>Durasi pengamatan<select name="duration"><option>Tidak diketahui</option><option>Di bawah 10 detik</option><option>10–60 detik</option><option>1–5 menit</option><option>Lebih dari 5 menit</option></select></label>
+            </div>
+            <label class="full">Deskripsi kejadian * <span class="counter" id="descCounter">0 / 2000</span>
+              <textarea name="description" rows="5" required minlength="20" maxlength="2000" placeholder="Jelaskan bentuk, warna, arah gerak, suara (jika ada), kondisi cuaca, dan bagaimana pengamatan dilakukan."></textarea>
+              <em class="err">Deskripsi minimal 20 karakter.</em>
+            </label>
+          </fieldset>
+
+          <fieldset>
+            <legend class="form-title"><span>03</span><div><h2>Bukti pendukung</h2><p>Foto diunggah ke penyimpanan server bersama laporan Anda.</p></div></legend>
+            <label class="upload-box" id="uploadBox">
+              <span class="upload-symbol"><svg><use href="#i-upload"/></svg></span>
+              <b>Seret file ke sini atau klik untuk memilih</b>
+              <small>JPG, PNG, WEBP, GIF — maks. 3 foto, total 4 MB</small>
+              <input type="file" name="evidence" accept="image/jpeg,image/png,image/webp,image/gif" multiple id="evidenceInput">
+            </label>
+            <ul id="fileList" class="file-list"><li class="muted">Belum ada file dipilih.</li></ul>
+          </fieldset>
+
+          <label class="consent"><input type="checkbox" name="consent" required> <span>Saya menyatakan informasi di atas sesuai dengan pengamatan saya dan menyetujui data ini disimpan untuk keperluan penelaahan.</span></label>
+          <div class="form-actions">
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+            <button class="btn btn-primary" type="submit" id="reportSubmit">Kirim Laporan <svg><use href="#i-arrow"/></svg></button>
+            <button class="btn btn-ghost" type="reset">Kosongkan Form</button>
+          </div>
+          <p class="form-message" id="reportMessage" role="status" aria-live="polite"></p>
+        </form>
+
+        <aside class="form-aside">
+          <div class="card aside-card"><h3><svg><use href="#i-check"/></svg>Sebelum mengirim</h3><ul><li>Catat waktu dan lokasi seakurat mungkin.</li><li>Jangan mengedit bukti asli jika memungkinkan.</li><li>Jangan mengambil risiko keselamatan demi dokumentasi.</li><li>Hindari menyimpulkan asal objek tanpa bukti.</li></ul></div>
+          <div class="card aside-card warning"><h3><svg><use href="#i-alert"/></svg>Perhatian</h3><p>Jangan mengarahkan laser ke langit, pesawat, atau kendaraan. Jangan memasuki area terlarang untuk mengambil gambar.</p></div>
+          <div class="card aside-card" id="trackCard">
+            <h3><svg><use href="#i-search"/></svg>Cek status laporan</h3>
+            <form class="track-form" id="trackForm" novalidate>
+              <input name="code" placeholder="Kode, mis. UAP-26-0105" required aria-label="Kode laporan" autocomplete="off">
+              <input name="email" type="email" placeholder="Email saat melapor" required aria-label="Email pelapor">
+              <button class="btn btn-ghost btn-sm" type="submit">Cek status</button>
+            </form>
+            <div id="trackResult" class="track-result" aria-live="polite"></div>
+          </div>
+          <div class="card aside-card">
+            <h3><svg><use href="#i-db"/></svg>Laporan saya di perangkat ini</h3>
+            <ul class="my-reports" id="myReports"><li class="muted">Belum ada laporan.</li></ul>
+            <button class="btn btn-ghost btn-xs" type="button" id="clearReports" hidden><svg><use href="#i-trash"/></svg> Lupakan daftar</button>
+          </div>
+          <div class="card aside-card"><h3><svg><use href="#i-shield"/></svg>Privasi data</h3><p>Nama, email, dan telepon hanya terlihat oleh admin. Halaman publik hanya menampilkan wilayah, kategori, dan status.</p></div>
+        </aside>
+      </section>
+    </section>
+
+    <!-- ============ KONTAK ============ -->
+    <section class="page" id="page-kontak" data-title="Kontak" hidden>
+      <div class="page-banner"><span class="kicker">HUBUNGI KAMI</span><h1>Kontak dan Pertanyaan</h1><p>Pesan Anda tersimpan di database dan dibaca oleh admin melalui dashboard.</p></div>
+      <section class="section contact-layout">
+        <div>
+          <span class="kicker">INFORMASI KONTAK</span>
+          <h2>Terhubung dengan tim BAPFUT</h2>
+          <p class="muted">Karena BAPFUT merupakan konsep lembaga fiktif, informasi kontak berikut hanya contoh tampilan dan bukan alamat atau kanal resmi.</p>
+          <div class="contact-list">
+            <div class="card contact-item"><span class="ci-icon"><svg><use href="#i-mail"/></svg></span><div><b>Email</b><span>informasi@bapfut.example</span></div></div>
+            <div class="card contact-item"><span class="ci-icon"><svg><use href="#i-pin"/></svg></span><div><b>Alamat</b><span>Alamat kantor belum ditetapkan (konsep)</span></div></div>
+            <div class="card contact-item"><span class="ci-icon"><svg><use href="#i-clock"/></svg></span><div><b>Jam layanan</b><span>Senin–Jumat • 08.00–16.00 WIB (contoh)</span></div></div>
+          </div>
+        </div>
+        <form class="card main-form contact-form" id="contactForm" novalidate>
+          <h2>Kirim pesan</h2>
+          <label>Nama *<input name="name" required placeholder="Nama Anda" autocomplete="name"><em class="err">Nama wajib diisi.</em></label>
+          <label>Email *<input type="email" name="email" required placeholder="nama@email.com" autocomplete="email"><em class="err">Masukkan email yang valid.</em></label>
+          <label>Subjek<select name="subject"><option>Pertanyaan umum</option><option>Informasi penelitian</option><option>Masalah website</option><option>Lainnya</option></select></label>
+          <label>Pesan *<textarea name="message" rows="5" required minlength="5" placeholder="Tuliskan pesan Anda..."></textarea><em class="err">Pesan minimal 5 karakter.</em></label>
+          <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn btn-primary" type="submit">Kirim Pesan <svg><use href="#i-arrow"/></svg></button>
+          <p id="contactMessage" class="form-message" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-main">
+      <div>
+        <a class="brand" href="#beranda" aria-label="BAPFUT — Beranda">
+          <picture>
+            <source srcset="images/logo-bapfut.webp" type="image/webp">
+            <img class="brand-logo" src="images/logo-bapfut-512.png" alt="Logo BAPFUT" width="46" height="46" loading="lazy">
+          </picture>
+          <span class="brand-text"><strong>BAPFUT</strong><small>Badan Analisis dan Penelitian<br>Fenomena Udara Tak Dikenal</small></span>
+        </a>
+        <p class="muted">Portal konsep untuk edukasi dan demonstrasi pengembangan website penelitian UAP.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Navigasi footer">
+        <div><b>Jelajahi</b><a href="#beranda">Beranda</a><a href="#profil">Profil</a><a href="#pemantauan">Pemantauan</a></div>
+        <div><b>Data</b><a href="#database">Database UAP</a><a href="#publikasi">Publikasi</a></div>
+        <div><b>Layanan</b><a href="#pelaporan">Laporkan UAP</a><a href="#kontak">Kontak</a><a href="admin/">Login Admin</a></div>
+      </nav>
+    </div>
+    <div class="footer-bottom"><span>© <span id="year">2026</span> BAPFUT • KONSEP WEBSITE FIKTIF</span><span>Seluruh statistik dan kasus adalah data demonstrasi.</span></div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Kembali ke atas"><svg><use href="#i-chev-l"/></svg></button>
+
+  <div class="modal" id="detailModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-card">
+      <button class="icon-btn modal-close" type="button" data-close aria-label="Tutup"><svg><use href="#i-close"/></svg></button>
+      <span class="kicker">INFORMASI DEMONSTRASI</span>
+      <h2 id="modalTitle">Detail</h2>
+      <div id="modalText"></div>
+      <button class="btn btn-ghost" type="button" data-close>Tutup</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <noscript><div class="noscript">JavaScript dinonaktifkan. Aktifkan JavaScript agar navigasi halaman berfungsi.</div></noscript>
+</body>
+</html>

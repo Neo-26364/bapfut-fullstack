@@ -1,0 +1,35 @@
+{
+  "name": "bapfut-fullstack",
+  "version": "6.0.0",
+  "private": true,
+  "description": "Portal BAPFUT (konsep fiktif) — Node.js + Express + PostgreSQL (Neon) + Tailwind CSS, siap deploy ke Vercel.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "concurrently -k -n css,api -c magenta,cyan \"npm:watch:css\" \"node --watch server.js\"",
+    "start": "node server.js",
+    "build": "npm run build:css",
+    "build:css": "tailwindcss -i ./tailwind/input.css -o ./public/assets/app.css --minify",
+    "watch:css": "tailwindcss -i ./tailwind/input.css -o ./public/assets/app.css --watch",
+    "db:migrate": "node scripts/migrate.js",
+    "db:seed": "node scripts/seed.js",
+    "db:setup": "node scripts/migrate.js && node scripts/seed.js",
+    "check": "node --check server.js && node --check api/index.js && node scripts/check-syntax.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^0.27.0",
+    "bcryptjs": "^2.4.3",
+    "busboy": "^1.6.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "pg": "^8.13.1",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.0.0",
+    "concurrently": "^9.1.0",
+    "tailwindcss": "^4.0.0"
+  }
+}

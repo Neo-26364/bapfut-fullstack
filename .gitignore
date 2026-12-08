@@ -1,0 +1,9 @@
+node_modules/
+.env
+.env.local
+.env.*.local
+.vercel/
+uploads/
+.DS_Store
+Thumbs.db
+npm-debug.log*
